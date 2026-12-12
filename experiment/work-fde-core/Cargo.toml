@@ -1,0 +1,47 @@
+[package]
+name = "work-fde-core"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "FDE Protocol Core — KZG commitments, bilinear pairings, sigma proofs, adaptor signatures"
+
+[features]
+default = ["std", "parallel"]
+# Experiment-only: typed honest points, like the upstream Atomic benchmark.
+# Never enable for network-facing protocol deployments. No equations are skipped.
+benchmark-unchecked-points = []
+std = [
+    "ark-ec/std",
+    "ark-ff/std",
+    "ark-poly/std",
+    "ark-serialize/std",
+    "ark-std/std",
+]
+parallel = [
+    "ark-ec/parallel",
+    "ark-ff/parallel",
+    "ark-poly/parallel",
+    "ark-std/parallel",
+    "rayon",
+]
+
+[dependencies]
+# ── Arkworks 核心 ──────────────────────────────────────────
+ark-ec               = { version = "0.4", default-features = false }
+ark-ff               = { version = "0.4", default-features = false }
+ark-poly             = { version = "0.4", default-features = false }
+ark-serialize        = { version = "0.4", default-features = false, features = ["derive"] }
+ark-std              = { version = "0.4", default-features = false }
+# ── 具体曲线 ───────────────────────────────────────────────
+# BLS12-381: pairing-friendly, used for KZG + adaptor sigs
+ark-bls12-381 = { version = "0.4", default-features = false, features = ["curve"] }
+
+# ── 密码学工具 ─────────────────────────────────────────────
+merlin   = "3"                        # Fiat-Shamir transcript (STROBE-based)
+sha3     = "0.10"                     # H_rel mask-release digest
+sha2     = "0.10"                     # IETF hash-to-curve uses expand_message_xmd(SHA-256)
+rand     = "0.8"
+
+# ── 工具库 ──────────────────────────────────────────────────
+thiserror = "2"                       # 结构化错误类型
+rayon     = { version = "1", optional = true }

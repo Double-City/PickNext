@@ -1,0 +1,15 @@
+{
+  "name": "fde-ethereum-gas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "gas": "node measure.mjs",
+    "test": "node measure.mjs"
+  },
+  "devDependencies": {
+    "@foundry-rs/anvil": "1.5.1",
+    "ethers": "6.15.0",
+    "solc": "0.8.30"
+  }
+}

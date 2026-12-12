@@ -1,0 +1,410 @@
+{
+  "profile": "FDE/EVM/v1",
+  "method": "EVM-native Keccak settlement; unchanged BLS and state machine. Local mined receipts. Fresh snapshots for each branch. Deployment, withdrawals, and normal close are reported separately.",
+  "sourceSha256": {
+    "main-v2/FDEChannel.sol": "024d062622e050eb143b5d4ba4288e4caf041cbf245fe4da92d3ac72e3df0537",
+    "native-hash/ClaimHash.sol": "9bcc6141f825c1ad5786205a4169ffea79334a29355312401ba4cbce961bafe2",
+    "main-v2/ClaimCrypto.sol": "e5cc3c33491afd669efe427054755d05d59fae3c6bd448a11bc35b5ffbf2c304"
+  },
+  "baselineReportSha256": "4eca5499279efbbcfd2760eceefe0b205e41369c239673e094f259f2a8d538fe",
+  "driverSha256": "3c547b60cd070fa1afa1af9a62619a860e4c0702d0ac5d738e721dadb25e99a4",
+  "fixtureSourceSha256": "4b4b4ae2f75f7fd484afcd89e58b26b372ace2793dac58a0f69942f136560366",
+  "fixtureLockSha256": "5732bf408369bcdc60c24c350c0887d01e9bcaac9945d6606662b49a55d1b10a",
+  "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+  "nodejs": "v26.3.0",
+  "anvil": "anvil Version: 1.5.1-v1.5.1",
+  "chainId": 31337,
+  "hardfork": "prague",
+  "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+  "settings": {
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "viaIR": true,
+    "evmVersion": "prague",
+    "outputSelection": {
+      "*": {
+        "*": [
+          "abi",
+          "evm.bytecode.object",
+          "evm.deployedBytecode.object"
+        ]
+      }
+    }
+  },
+  "runtimeBytes": 6119,
+  "runtimeKeccak256": "0x7c1ffc5fcb1f6ee96efa3b3719998fe5b717b251f0d03dc23cf512ff673be275",
+  "deployment": {
+    "operation": "deploy",
+    "gasUsed": 1649459,
+    "calldataBytes": 7825,
+    "receiptTx": "0x274dfdb1c951b128e2e75476343ebba3d9478848deea8fabeeb7b482499fc918",
+    "block": 1,
+    "effectiveGasPriceWei": "604095007"
+  },
+  "deploymentGas": 1649459,
+  "depositWei": "1000",
+  "buyerBalanceWei": "999",
+  "sellerBalanceWei": "1",
+  "deltaBlocks": 1,
+  "windowBlocks": 5,
+  "channelId": "0x13aac442da3d14a5284a6e0f3792435123c68d7462a41ae96149517850392669",
+  "representativeSeed": 0,
+  "hashToField": "Each mapping uses three EVM Keccak256 hashes (domain-tagged seed, then two fixed output blocks); 512-bit big-endian reduction; no rejection sampling.",
+  "paths": {
+    "seller-close": {
+      "stages": [
+        {
+          "operation": "open",
+          "gasUsed": 222507,
+          "calldataBytes": 324,
+          "receiptTx": "0xee5fb72265225123b5427eda069d4bb3b9c4774f232421d0e940d34485bb2695",
+          "block": 2,
+          "effectiveGasPriceWei": "535502784"
+        },
+        {
+          "operation": "sellerClose",
+          "gasUsed": 174960,
+          "calldataBytes": 388,
+          "receiptTx": "0x0f3df3647c979920d0a7404ea6fd6c8b626d8277a1288d11cdae26ecb82f4374",
+          "block": 3,
+          "effectiveGasPriceWei": "469392389"
+        },
+        {
+          "operation": "withdrawBuyer",
+          "gasUsed": 33214,
+          "calldataBytes": 36,
+          "receiptTx": "0xa65c050412b62e9719f232f413c8eb6be132f45dffbed976a965710554e9e73d",
+          "block": 4,
+          "effectiveGasPriceWei": "411288653"
+        },
+        {
+          "operation": "withdrawSeller",
+          "gasUsed": 33214,
+          "calldataBytes": 36,
+          "receiptTx": "0xe3bf7c454338718897d626def634a1710e067e5cc4f25cf3e152ecda526a23d8",
+          "block": 5,
+          "effectiveGasPriceWei": "359972437"
+        }
+      ],
+      "throughSettlementGas": 397467,
+      "withWithdrawalsGas": 463895
+    },
+    "seller-invalid-signature": {
+      "stages": [
+        {
+          "operation": "open",
+          "gasUsed": 222507,
+          "calldataBytes": 324,
+          "receiptTx": "0xcc7eb407841719792aa19cee1424d9e342fc39ae474ad850d471425c8816232e",
+          "block": 2,
+          "effectiveGasPriceWei": "315058912"
+        },
+        {
+          "operation": "sellerCloseInvalid",
+          "gasUsed": 148148,
+          "calldataBytes": 388,
+          "receiptTx": "0x42327026d0e535af1894a60dfdeb6aab9eefe63f1603761ae55e60f175304116",
+          "block": 3,
+          "effectiveGasPriceWei": "276163374"
+        },
+        {
+          "operation": "withdrawBuyer",
+          "gasUsed": 33214,
+          "calldataBytes": 36,
+          "receiptTx": "0xf0824f29b9b9f07ee767e588822e78ec4ac67e04d7308333cdbe7c4709dcd1f4",
+          "block": 4,
+          "effectiveGasPriceWei": "241927071"
+        }
+      ],
+      "throughSettlementGas": 370655,
+      "withWithdrawalsGas": 403869
+    },
+    "seller-refund": {
+      "stages": [
+        {
+          "operation": "open",
+          "gasUsed": 222507,
+          "calldataBytes": 324,
+          "receiptTx": "0x1218b5fe4c0e7c93ad32c97ce4aefaf042ea96428d9646385cd0a8ba9c2468c4",
+          "block": 2,
+          "effectiveGasPriceWei": "211741989"
+        },
+        {
+          "operation": "sellerRefund",
+          "gasUsed": 54156,
+          "calldataBytes": 36,
+          "receiptTx": "0x32ce798807ce9fad9f29a526f26a9056a5c38784e402793ca41d9c9e351418f4",
+          "block": 3,
+          "effectiveGasPriceWei": "185601422"
+        },
+        {
+          "operation": "withdrawBuyer",
+          "gasUsed": 33214,
+          "calldataBytes": 36,
+          "receiptTx": "0xa3d8938cbe73d17806846c1eff5963215172eece41f72b9ae78063448c9936f1",
+          "block": 4,
+          "effectiveGasPriceWei": "162471046"
+        }
+      ],
+      "throughSettlementGas": 276663,
+      "withWithdrawalsGas": 309877
+    },
+    "buyer-close-valid": {
+      "stages": [
+        {
+          "operation": "open",
+          "gasUsed": 222507,
+          "calldataBytes": 324,
+          "receiptTx": "0x7c9e4bb858f4589e76366e2b89126928709079c9cea3c87a48c278ca95f0bc88",
+          "block": 2,
+          "effectiveGasPriceWei": "142199640"
+        },
+        {
+          "operation": "buyerClose",
+          "gasUsed": 52840,
+          "calldataBytes": 36,
+          "receiptTx": "0x26e2578136d0581b7f6977b7949f4049cbfa2ea42f88c36dead9ebc65f0b50fd",
+          "block": 3,
+          "effectiveGasPriceWei": "124644411"
+        },
+        {
+          "operation": "respondValid",
+          "gasUsed": 177068,
+          "calldataBytes": 388,
+          "receiptTx": "0x4d49f087d4038af453523dbaf311f18e29bf8c73708ab8d236aeda56c73da7e1",
+          "block": 7,
+          "effectiveGasPriceWei": "73094908"
+        },
+        {
+          "operation": "withdrawBuyer",
+          "gasUsed": 33214,
+          "calldataBytes": 36,
+          "receiptTx": "0x96fe31d3c40b349e3dd089e49d79272e164b803b6e3bece06a4241a4349154bd",
+          "block": 8,
+          "effectiveGasPriceWei": "64047925"
+        },
+        {
+          "operation": "withdrawSeller",
+          "gasUsed": 33214,
+          "calldataBytes": 36,
+          "receiptTx": "0x60c768ee42d6a40fe0dab75ed4438a6e46ba60863cac48e92af0876b39df1511",
+          "block": 9,
+          "effectiveGasPriceWei": "56056708"
+        }
+      ],
+      "throughSettlementGas": 452415,
+      "withWithdrawalsGas": 518843
+    },
+    "buyer-close-invalid-signature": {
+      "stages": [
+        {
+          "operation": "open",
+          "gasUsed": 222507,
+          "calldataBytes": 324,
+          "receiptTx": "0x1fc89e01a8f97a67e98c371f5cb3d00a318894d61be28e46e2f18ccea1958cfe",
+          "block": 2,
+          "effectiveGasPriceWei": "49062550"
+        },
+        {
+          "operation": "buyerClose",
+          "gasUsed": 52840,
+          "calldataBytes": 36,
+          "receiptTx": "0x6b36daf27824d036a5eccc98a4bad858a3d45fe19556435ba015f7d7d71b7254",
+          "block": 3,
+          "effectiveGasPriceWei": "43005543"
+        },
+        {
+          "operation": "respondInvalid",
+          "gasUsed": 150256,
+          "calldataBytes": 388,
+          "receiptTx": "0xf34e13e1a4ebdae9ae0e5e36593290f6c07b64a4b260a946610068aa67990dd6",
+          "block": 4,
+          "effectiveGasPriceWei": "37645631"
+        },
+        {
+          "operation": "withdrawBuyer",
+          "gasUsed": 33214,
+          "calldataBytes": 36,
+          "receiptTx": "0x46ac3794dce75dc322fac548e1a3d073445e0afb3fb0996b957ceaae08579100",
+          "block": 5,
+          "effectiveGasPriceWei": "32979209"
+        }
+      ],
+      "throughSettlementGas": 425603,
+      "withWithdrawalsGas": 458817
+    },
+    "buyer-close-concede": {
+      "stages": [
+        {
+          "operation": "open",
+          "gasUsed": 222507,
+          "calldataBytes": 324,
+          "receiptTx": "0x7a4780b12ecb6c66f1099e4bd234a5465c027e35d147cd688c8fee2729cacb17",
+          "block": 2,
+          "effectiveGasPriceWei": "28864415"
+        },
+        {
+          "operation": "buyerClose",
+          "gasUsed": 52840,
+          "calldataBytes": 36,
+          "receiptTx": "0x8a1b0a2d80a01d3848b72023f935d5e9b3f6fbd55fe11a46efcd262e6f0f3639",
+          "block": 3,
+          "effectiveGasPriceWei": "25300965"
+        },
+        {
+          "operation": "concede",
+          "gasUsed": 56572,
+          "calldataBytes": 36,
+          "receiptTx": "0xd19aad3a8f448e1ffa7b087f2b69d357849c83b0ff78b9c4015e0bb7107450c1",
+          "block": 4,
+          "effectiveGasPriceWei": "22147629"
+        },
+        {
+          "operation": "withdrawBuyer",
+          "gasUsed": 33214,
+          "calldataBytes": 36,
+          "receiptTx": "0x209bd5a41ab1950a9ef9c9b9f07849e97b1ace9b1a423f04b6dd7d580633c94e",
+          "block": 5,
+          "effectiveGasPriceWei": "19387877"
+        }
+      ],
+      "throughSettlementGas": 331919,
+      "withWithdrawalsGas": 365133
+    },
+    "buyer-close-expire": {
+      "stages": [
+        {
+          "operation": "open",
+          "gasUsed": 222507,
+          "calldataBytes": 324,
+          "receiptTx": "0x9e3e87ed474af91a565328c920b386a249778c0460400fba22208f30ebe9b6ae",
+          "block": 2,
+          "effectiveGasPriceWei": "16968865"
+        },
+        {
+          "operation": "buyerClose",
+          "gasUsed": 52840,
+          "calldataBytes": 36,
+          "receiptTx": "0x81b4dc17af32a2353e2410ec05c5eabe0c2ae7b17f91b987041510c27b4a4d96",
+          "block": 3,
+          "effectiveGasPriceWei": "14873977"
+        },
+        {
+          "operation": "expire",
+          "gasUsed": 56262,
+          "calldataBytes": 36,
+          "receiptTx": "0x70ef01cbc1d4d3b226f784bf935b112e9293878a76ab3ec590a17224c13e1115",
+          "block": 8,
+          "effectiveGasPriceWei": "7632197"
+        },
+        {
+          "operation": "withdrawBuyer",
+          "gasUsed": 33214,
+          "calldataBytes": 36,
+          "receiptTx": "0xff7835424e3417647d217fab8c3dd48ef6958c95e58506662cf45fcf1ac2f805",
+          "block": 9,
+          "effectiveGasPriceWei": "6681155"
+        }
+      ],
+      "throughSettlementGas": 331609,
+      "withWithdrawalsGas": 364823
+    }
+  },
+  "checks": {
+    "legacySignatureOnNative": "refund verified",
+    "inconsistentBalances": "refund verified",
+    "wrongChannel": "refund verified",
+    "wrongMask": "refund verified",
+    "deltaBoundary": true,
+    "activePairExclusivity": true,
+    "freshSaltAfterClose": true,
+    "lateResponseRejected": true,
+    "claimRecovery": true,
+    "exactWithdrawals": true,
+    "nativeSignatureRejectedByLegacy": true,
+    "legacySignatureAcceptedByLegacy": true,
+    "matchedLegacyRuntime": true
+  },
+  "sellerCloseSensitivity": {
+    "method": "Consecutive deterministic public seeds 0 through 7; sellerClose only. Same fresh post-open storage. Not a population mean or upper bound.",
+    "samples": [
+      {
+        "seed": 0,
+        "operation": "sellerClose",
+        "gasUsed": 174960,
+        "calldataBytes": 388,
+        "receiptTx": "0xf9d7dbc1a18ba35a36b18840d78c84e57b511d5878060e1ab4b53be5a316f9a5",
+        "block": 3,
+        "effectiveGasPriceWei": "700838"
+      },
+      {
+        "seed": 1,
+        "operation": "sellerClose",
+        "gasUsed": 175078,
+        "calldataBytes": 388,
+        "receiptTx": "0x046d2483e4e8ed5396ce70c8d407106b27841ddf16e46ae84b0821294e558de1",
+        "block": 3,
+        "effectiveGasPriceWei": "538274"
+      },
+      {
+        "seed": 2,
+        "operation": "sellerClose",
+        "gasUsed": 175007,
+        "calldataBytes": 388,
+        "receiptTx": "0x5f932802b8f286e7092fdea7605b3fb49b641b27020a65d6755adbd427b5cbca",
+        "block": 3,
+        "effectiveGasPriceWei": "413419"
+      },
+      {
+        "seed": 3,
+        "operation": "sellerClose",
+        "gasUsed": 174960,
+        "calldataBytes": 388,
+        "receiptTx": "0xd3448cb630f881cc5b62c32a060e127fd62f848d791a354655579ea11d7f1774",
+        "block": 3,
+        "effectiveGasPriceWei": "317525"
+      },
+      {
+        "seed": 4,
+        "operation": "sellerClose",
+        "gasUsed": 174960,
+        "calldataBytes": 388,
+        "receiptTx": "0xb91413caf500eb9da082f6dd91b1e629644a83cc12732a4b0dcd092893195169",
+        "block": 3,
+        "effectiveGasPriceWei": "243874"
+      },
+      {
+        "seed": 5,
+        "operation": "sellerClose",
+        "gasUsed": 174960,
+        "calldataBytes": 388,
+        "receiptTx": "0x013181bccc25d19c78543b41393f5b5a56676bb8f11de60c5ff0cd079ed0424a",
+        "block": 3,
+        "effectiveGasPriceWei": "187307"
+      },
+      {
+        "seed": 6,
+        "operation": "sellerClose",
+        "gasUsed": 175066,
+        "calldataBytes": 388,
+        "receiptTx": "0x0dec818fb5d8a5a7bfaac8e917688ffd0b75349609db82726b6d32fd936e376e",
+        "block": 3,
+        "effectiveGasPriceWei": "143861"
+      },
+      {
+        "seed": 7,
+        "operation": "sellerClose",
+        "gasUsed": 175019,
+        "calldataBytes": 388,
+        "receiptTx": "0x4ce8a2e99ad044b1ef34d02f816460e0de103f23b2895cfbe11263ce778c5bba",
+        "block": 3,
+        "effectiveGasPriceWei": "110493"
+      }
+    ],
+    "minGas": 174960,
+    "maxGas": 175078,
+    "meanGas": 175001.25
+  }
+}
